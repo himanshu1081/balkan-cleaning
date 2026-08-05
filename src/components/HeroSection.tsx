@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle } from "lucide-react";
 import heroImage from "@/assets/Screenshot 2026-02-03 215505.avif";
-import heroVideo from "@/assets/Professional_Cleaning_Video_Generation.mp4";
+import heroVideo from "@/assets/Professional_Cleaning_Video_Generation.webm";
 import { useEffect, useRef, useState } from "react";
 
 const HeroSection = () => {
