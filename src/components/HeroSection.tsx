@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle } from "lucide-react";
-import heroImage from "@/assets/Screenshot 2026-02-03 215505.png";
+import heroImage from "@/assets/Screenshot 2026-02-03 215505.avif";
 import heroVideo from "@/assets/Professional_Cleaning_Video_Generation.mp4";
 import { useEffect, useRef, useState } from "react";
 
@@ -20,7 +20,7 @@ const HeroSection = () => {
     if (!video) return;
 
     const onReady = () => setVideoReady(true);
-    video.addEventListener("canplay", onReady);
+    video.addEventListener("loadeddata", onReady);
 
     return () => video.removeEventListener("canplay", onReady);
   }, []);
@@ -32,6 +32,7 @@ const HeroSection = () => {
         {/* IMAGE (loads instantly) */}
         <img
           src={heroImage}
+          fetchPriority="high"
           alt="Clean modern interior"
           className={`w-full h-full object-cover transition-opacity duration-700 ${videoReady ? "opacity-0" : "opacity-100"
             }`}
