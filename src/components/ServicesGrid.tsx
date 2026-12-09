@@ -23,7 +23,7 @@ const services: Service[] = [
     tone: "photo",
     featured: true,
     image: "/After/After3.png",
-    className: "md:col-span-2 lg:row-span-2 min-h-[440px] lg:min-h-[580px]",
+    className: "md:col-span-2 lg:row-span-2 min-h-[400px] lg:min-h-[500px]",
   },
   {
     title: "Holiday lets",
@@ -31,7 +31,7 @@ const services: Service[] = [
     tags: ["Guest turnovers", "Check-in ready"],
     tone: "accent",
     icon: KeyRound,
-    className: "min-h-[280px]",
+    className: "min-h-[240px]",
   },
   {
     title: "End of tenancy",
@@ -39,7 +39,7 @@ const services: Service[] = [
     tags: ["Move in / out", "Ovens", "Carpets"],
     tone: "ink",
     icon: Sparkles,
-    className: "min-h-[280px]",
+    className: "min-h-[240px]",
   },
   {
     title: "Commercial",
@@ -47,7 +47,7 @@ const services: Service[] = [
     tags: ["Offices", "Retail", "Healthcare"],
     tone: "paper",
     icon: Building2,
-    className: "min-h-[280px]",
+    className: "min-h-[240px]",
   },
   {
     title: "After builders",
@@ -55,7 +55,7 @@ const services: Service[] = [
     tags: ["Dust removal", "Final detailing"],
     tone: "photo",
     image: "/After/After2.png",
-    className: "min-h-[280px]",
+    className: "min-h-[240px]",
   },
 ];
 
@@ -145,7 +145,7 @@ const ServiceCard = ({ s, index }: { s: Service; index: number }) => {
         <div className="relative mt-10">
           <h3
             className={`font-display leading-none ${
-              s.featured ? "text-5xl md:text-6xl lg:text-7xl" : "text-[2.25rem]"
+              s.featured ? "text-[2.75rem] md:text-5xl lg:text-6xl" : "text-[2rem]"
             }`}
           >
             {s.title}
@@ -171,7 +171,7 @@ const ServicesGrid = () => {
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <Reveal className="max-w-2xl">
             <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-accent">Services</p>
-            <h2 className="text-balance font-display text-5xl leading-[0.95] text-ink md:text-7xl">
+            <h2 className="text-balance font-display text-[2.75rem] leading-[0.95] text-ink md:text-6xl">
               A clean for <em>every</em> kind of space.
             </h2>
           </Reveal>

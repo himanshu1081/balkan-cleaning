@@ -34,7 +34,7 @@ const ProcessSection = () => {
             <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-accent">
               How it works
             </p>
-            <h2 className="text-balance font-display text-5xl leading-[0.95] text-ink md:text-7xl">
+            <h2 className="text-balance font-display text-[2.75rem] leading-[0.95] text-ink md:text-6xl">
               From quote to <em>spotless</em> in three steps.
             </h2>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-ink/65">
@@ -85,7 +85,7 @@ const ProcessSection = () => {
                       {step.time}
                     </span>
                   </div>
-                  <h3 className="mt-5 font-display text-[1.75rem] leading-tight text-ink md:mt-6 md:text-4xl">
+                  <h3 className="mt-5 font-display text-[1.75rem] leading-tight text-ink md:mt-6 md:text-[2rem]">
                     {step.title}
                   </h3>
                   <p className="mt-2 leading-relaxed text-ink/65">{step.body}</p>

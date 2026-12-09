@@ -30,7 +30,7 @@ const TestimonialsSection = () => {
           <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-accent">
             Reviews
           </p>
-          <h2 className="text-balance font-display text-5xl leading-[0.95] text-ink md:text-7xl">
+          <h2 className="text-balance font-display text-[2.75rem] leading-[0.95] text-ink md:text-6xl">
             Kind words from <em>our clients.</em>
           </h2>
         </Reveal>
