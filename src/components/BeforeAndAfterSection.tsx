@@ -21,7 +21,7 @@ const BeforeAfterSection = () => {
             <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-crimson-light">
               Our work
             </p>
-            <h2 className="text-balance font-display text-5xl leading-[0.95] md:text-7xl">
+            <h2 className="text-balance font-display text-[2.75rem] leading-[0.95] md:text-6xl">
               Same room. <em className="text-paper/60">Different day.</em>
             </h2>
           </Reveal>
@@ -49,7 +49,7 @@ const BeforeAfterSection = () => {
         </div>
 
         <Reveal delay={0.1} className="mt-8 md:mt-12">
-          <div className="relative aspect-[4/5] select-none overflow-hidden touch-pan-y rounded-[20px] bg-black md:rounded-[28px] sm:aspect-auto sm:h-[min(680px,72vh)]">
+          <div className="relative aspect-[4/5] select-none overflow-hidden touch-pan-y rounded-[20px] bg-black md:rounded-[28px] sm:aspect-auto sm:h-[min(580px,68vh)]">
             <img
               src={item.before}
               alt={`${item.label} before cleaning`}

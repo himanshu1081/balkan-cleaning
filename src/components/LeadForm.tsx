@@ -23,7 +23,7 @@ const serviceTypes = [
 const promises = ["Reply within 24 hours", "No obligation", "Fully insured team"];
 
 const field =
-  "h-12 w-full rounded-xl border border-line bg-paper px-4 text-base text-ink md:text-[15px] placeholder:text-ink/35 focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/10";
+  "h-12 w-full rounded-xl border border-line bg-paper px-4 text-[16px] text-ink md:text-[14px] placeholder:text-ink/35 focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/10";
 const label = "mb-1.5 block text-sm font-semibold text-ink";
 
 const LeadForm = () => {
@@ -38,7 +38,7 @@ const LeadForm = () => {
             <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-crimson-light">
               Free estimate
             </p>
-            <h2 className="text-balance font-display text-5xl leading-[0.95] md:text-7xl">
+            <h2 className="text-balance font-display text-[2.75rem] leading-[0.95] md:text-6xl">
               Let's get your place <em className="text-crimson-light">spotless.</em>
             </h2>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-paper/65">
@@ -97,7 +97,7 @@ const LeadForm = () => {
                 <div className="sm:col-span-2">
                   <label className={label}>What do you need?</label>
                   <Select value={service} onValueChange={setService}>
-                    <SelectTrigger className="h-12 rounded-xl border-line bg-paper px-4 text-base focus:ring-2 md:text-[15px] focus:ring-ink/10 focus:ring-offset-0">
+                    <SelectTrigger className="h-12 rounded-xl border-line bg-paper px-4 text-[16px] focus:ring-2 md:text-[14px] focus:ring-ink/10 focus:ring-offset-0">
                       <SelectValue placeholder="Choose a service" />
                     </SelectTrigger>
                     <SelectContent>

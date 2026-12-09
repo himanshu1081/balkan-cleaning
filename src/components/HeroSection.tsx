@@ -37,7 +37,7 @@ const HeroSection = () => {
         <div className="lg:col-span-6">
           <motion.h1
             {...rise(0)}
-            className="text-balance font-display text-[clamp(2.75rem,8vw,6.75rem)] leading-[0.92] text-ink"
+            className="text-balance font-display text-[clamp(2.6rem,7.5vw,6rem)] leading-[0.92] text-ink"
           >
             London homes, <em className="text-accent">properly</em> clean.
           </motion.h1>
@@ -87,7 +87,7 @@ const HeroSection = () => {
           transition={{ duration: 0.9, delay: 0.1, ease }}
           className="relative lg:col-span-6"
         >
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-paper-2 sm:aspect-[5/4] lg:aspect-auto lg:h-[min(640px,calc(100vh-9rem))]">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-paper-2 sm:aspect-[5/4] lg:aspect-auto lg:h-[min(560px,calc(100vh-9rem))]">
             <img
               src={heroImage}
               fetchPriority="high"
