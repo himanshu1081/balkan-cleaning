@@ -1,136 +1,99 @@
-"use client";
-
-import { motion, type Variants } from "framer-motion";
+import { useState } from "react";
+import { MoveHorizontal } from "lucide-react";
+import Reveal from "./Reveal";
 
 const comparisons = [
-  {
-    title: "Kitchen Deep Cleaning",
-    before: "/Before/Before1.png",
-    after: "/After/After1.png",
-  },
-  {
-    title: "Bathroom Transformation",
-    before: "/Before/Before2.png",
-    after: "/After/After2.png",
-  },
-  {
-    title: "Living Room Refresh",
-    before: "/Before/Before3.png",
-    after: "/After/After3.png",
-  },
+  { id: "kitchen", label: "Kitchen", before: "/Before/Before1.png", after: "/After/After1.png" },
+  { id: "bathroom", label: "Bathroom", before: "/Before/Before2.png", after: "/After/After2.png" },
+  { id: "living", label: "Living room", before: "/Before/Before3.png", after: "/After/After3.png" },
 ];
 
-const easeOut = [0.16, 1, 0.3, 1] as const;
-
-const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-      ease: easeOut,
-    },
-  },
-};
-
-const slideLeft: Variants = {
-  hidden: { opacity: 0, x: -40 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: {
-      duration: 0.6,
-      ease: easeOut,
-    },
-  },
-};
-
-const slideRight: Variants = {
-  hidden: { opacity: 0, x: 40 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: {
-      duration: 0.6,
-      ease: easeOut,
-    },
-  },
-};
-
 const BeforeAfterSection = () => {
+  const [active, setActive] = useState(0);
+  const [pos, setPos] = useState(50);
+  const item = comparisons[active];
+
   return (
-    <section className="py-24 bg-background">
-      <div className="container mx-auto px-4 lg:px-8 space-y-24">
+    <section id="results" className="scroll-mt-20 bg-ink-soft py-16 text-paper md:py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-5 lg:px-8">
+        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <Reveal>
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-crimson-light">
+              Our work
+            </p>
+            <h2 className="text-balance font-display text-5xl leading-[0.95] md:text-7xl">
+              Same room. <em className="text-paper/60">Different day.</em>
+            </h2>
+          </Reveal>
 
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="text-center max-w-xl mx-auto"
-        >
-          <span className="text-accent text-sm font-semibold uppercase tracking-wider">
-            Real Results
-          </span>
-          <h2 className="text-4xl font-bold mt-3 mb-4">
-            Before & After
-          </h2>
-          <p className="text-muted-foreground text-lg">
-            Same space. Totally different energy.
-          </p>
-        </motion.div>
-
-        {comparisons.map((item, index) => (
-          <motion.div
-            key={index}
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="space-y-6"
-          >
-            <h3 className="text-2xl font-semibold text-center">
-              {item.title}
-            </h3>
-
-            <div className="grid md:grid-cols-2 gap-6">
-              <motion.div
-                variants={slideLeft}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                className="relative overflow-hidden rounded-2xl"
-              >
-                <img
-                  src={item.before}
-                  alt="Before cleaning"
-                  className="w-full h-[320px] object-cover hover:scale-110 transition-transform duration-500 ease-out"
-                />
-                <span className="absolute bottom-4 left-4 bg-black/70 text-white text-sm px-3 py-1 rounded-full">
-                  Before
-                </span>
-              </motion.div>
-
-              <motion.div
-                variants={slideRight}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                className="relative overflow-hidden rounded-2xl"
-              >
-                <img
-                  src={item.after}
-                  alt="After cleaning"
-                  className="w-full h-[320px] object-cover hover:scale-110 transition-transform duration-500 ease-out"
-                />
-                <span className="absolute bottom-4 left-4 bg-accent text-white text-sm px-3 py-1 rounded-full">
-                  After
-                </span>
-              </motion.div>
+          <Reveal delay={0.1} className="w-full md:w-auto">
+            <div role="tablist" aria-label="Choose a room" className="flex w-full rounded-full bg-white/[0.07] p-1 md:inline-flex md:w-auto">
+              {comparisons.map((c, i) => (
+                <button
+                  key={c.id}
+                  role="tab"
+                  aria-selected={i === active}
+                  onClick={() => {
+                    setActive(i);
+                    setPos(50);
+                  }}
+                  className={`flex-1 whitespace-nowrap rounded-full px-3 py-2.5 text-sm font-semibold transition-colors sm:px-5 md:flex-none ${
+                    i === active ? "bg-paper text-ink" : "text-paper/70 hover:text-paper"
+                  }`}
+                >
+                  {c.label}
+                </button>
+              ))}
             </div>
-          </motion.div>
-        ))}
+          </Reveal>
+        </div>
+
+        <Reveal delay={0.1} className="mt-8 md:mt-12">
+          <div className="relative aspect-[4/5] select-none overflow-hidden touch-pan-y rounded-[20px] bg-black md:rounded-[28px] sm:aspect-auto sm:h-[min(680px,72vh)]">
+            <img
+              src={item.before}
+              alt={`${item.label} before cleaning`}
+              className="absolute inset-0 h-full w-full object-cover"
+              draggable={false}
+            />
+            <img
+              src={item.after}
+              alt={`${item.label} after cleaning`}
+              className="absolute inset-0 h-full w-full object-cover"
+              style={{ clipPath: `inset(0 0 0 ${pos}%)` }}
+              draggable={false}
+            />
+
+            <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-black/60 md:left-5 md:top-5 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white backdrop-blur">
+              Before
+            </span>
+            <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-accent md:right-5 md:top-5 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
+              After
+            </span>
+
+            {/* Divider + handle */}
+            <div
+              className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white"
+              style={{ left: `${pos}%` }}
+            >
+              <span className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 md:h-12 md:w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white text-ink shadow-xl">
+                <MoveHorizontal className="h-5 w-5" />
+              </span>
+            </div>
+
+            {/* Accessible control covering the whole image */}
+            <input
+              type="range"
+              min={0}
+              max={100}
+              value={pos}
+              onChange={(e) => setPos(Number(e.target.value))}
+              aria-label={`Drag to compare the ${item.label.toLowerCase()} before and after`}
+              className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
+            />
+          </div>
+          <p className="mt-4 text-center text-sm text-paper/50">Drag the handle to compare</p>
+        </Reveal>
       </div>
     </section>
   );

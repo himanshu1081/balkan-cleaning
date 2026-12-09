@@ -1,80 +1,44 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Balkan Cleaning Ltd - Design System
-   Colors: Charcoal, White, Crimson Red, Fresh Green (from logo)
+/* Balkan Cleaning Ltd — design system
+   Warm paper, near-black ink, one crimson accent (from the logo).
 */
 
 @layer base {
   :root {
-    /* Core Brand Colors */
-    --background: 0 0% 100%;
-    --foreground: 0 0% 18%;
+    --background: 40 27% 95%;      /* paper  #F5F2EC */
+    --foreground: 0 0% 8%;         /* ink    #141414 */
 
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 18%;
+    --card-foreground: 0 0% 8%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 18%;
+    --popover-foreground: 0 0% 8%;
 
-    /* Charcoal - Primary */
-    --primary: 0 0% 18%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 0 0% 8%;
+    --primary-foreground: 40 27% 95%;
 
-    /* Light Gray - Secondary */
-    --secondary: 0 0% 96%;
-    --secondary-foreground: 0 0% 18%;
+    --secondary: 38 22% 90%;       /* paper-2 #ECE7DE */
+    --secondary-foreground: 0 0% 8%;
 
-    /* Muted states */
-    --muted: 0 0% 90%;
-    --muted-foreground: 0 0% 45%;
+    --muted: 38 22% 90%;
+    --muted-foreground: 30 4% 40%;
 
-    /* Crimson Red - Accent (from logo) */
-    --accent: 0 72% 51%;
+    --accent: 357 74% 50%;         /* crimson */
     --accent-foreground: 0 0% 100%;
 
-    /* Fresh Green - Secondary Accent */
-    --accent-green: 145 63% 42%;
-    --accent-green-foreground: 0 0% 100%;
-
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 88%;
-    --input: 0 0% 88%;
-    --ring: 0 72% 51%;
+    --border: 36 20% 86%;
+    --input: 36 20% 84%;
+    --ring: 357 74% 50%;
 
-    --radius: 0.5rem;
-
-    /* Custom Design Tokens */
-    --gradient-hero: linear-gradient(135deg, hsl(0 0% 18%) 0%, hsl(0 0% 25%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(0 72% 51%) 0%, hsl(0 72% 58%) 100%);
-    --gradient-brand: linear-gradient(90deg, hsl(145 63% 42%) 0%, hsl(0 72% 51%) 100%);
-    --shadow-card: 0 4px 20px -4px hsl(0 0% 18% / 0.1);
-    --shadow-elevated: 0 20px 40px -12px hsl(0 0% 18% / 0.2);
-  }
-
-  .dark {
-    --background: 0 0% 18%;
-    --foreground: 0 0% 100%;
-    --card: 0 0% 22%;
-    --card-foreground: 0 0% 100%;
-    --popover: 0 0% 22%;
-    --popover-foreground: 0 0% 100%;
-    --primary: 0 0% 100%;
-    --primary-foreground: 0 0% 18%;
-    --secondary: 0 0% 28%;
-    --secondary-foreground: 0 0% 100%;
-    --muted: 0 0% 35%;
-    --muted-foreground: 0 0% 75%;
-    --accent: 0 72% 51%;
-    --accent-foreground: 0 0% 100%;
-    --border: 0 0% 30%;
-    --input: 0 0% 30%;
-    --ring: 0 72% 51%;
+    --radius: 0.75rem;
   }
 }
 
@@ -89,36 +53,26 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Manrope', system-ui, sans-serif;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: hsl(var(--accent));
+    color: white;
   }
 }
 
 @layer utilities {
-  .gradient-hero {
-    background: var(--gradient-hero);
-  }
-
-  .gradient-accent {
-    background: var(--gradient-accent);
-  }
-
-  .gradient-brand {
-    background: var(--gradient-brand);
-  }
-
-  .shadow-card {
-    box-shadow: var(--shadow-card);
-  }
-
-  .shadow-elevated {
-    box-shadow: var(--shadow-elevated);
-  }
-
   .text-balance {
     text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
   }
 }

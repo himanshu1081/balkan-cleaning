@@ -4,6 +4,7 @@ export default {
   darkMode: ["class"],
   content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
   prefix: "",
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     container: {
       center: true,
@@ -14,8 +15,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Playfair Display', 'Georgia', 'serif'],
+        sans: ['Manrope', 'system-ui', 'sans-serif'],
+        display: ['Instrument Serif', 'Georgia', 'serif'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -51,6 +52,15 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        paper: {
+          DEFAULT: "#F5F2EC",
+          2: "#ECE7DE",
+        },
+        ink: {
+          DEFAULT: "#141414",
+          soft: "#1B1B1B",
+        },
+        line: "#E2DCD1",
         // Brand-specific colors (from logo)
         charcoal: {
           DEFAULT: "hsl(0 0% 18%)",
@@ -58,9 +68,9 @@ export default {
           dark: "hsl(0 0% 12%)",
         },
         crimson: {
-          DEFAULT: "hsl(0 72% 51%)",
-          light: "hsl(0 72% 58%)",
-          dark: "hsl(0 72% 44%)",
+          DEFAULT: "hsl(357 74% 50%)",
+          light: "hsl(357 74% 60%)",
+          dark: "hsl(357 74% 42%)",
         },
         fresh: {
           DEFAULT: "hsl(145 63% 42%)",
