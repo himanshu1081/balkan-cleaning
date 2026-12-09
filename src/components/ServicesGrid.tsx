@@ -1,125 +1,215 @@
-import { Home, Building2, Sparkles, ArrowRight } from "lucide-react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import CleanersGrid from "./CleanersGrid";
-import { motion } from "motion/react"
+import { ArrowUpRight, Building2, KeyRound, Sparkles, Wrench, type LucideIcon } from "lucide-react";
+import Reveal from "./Reveal";
 
-const services = [
+type Tone = "photo" | "ink" | "accent" | "paper";
+
+type Service = {
+  title: string;
+  description: string;
+  tags: string[];
+  tone: Tone;
+  featured?: boolean;
+  icon?: LucideIcon;
+  image?: string;
+  className: string;
+};
+
+const services: Service[] = [
   {
-    icon: Home,
-    title: "Residential Cleaning",
-    description: "Deep cleaning for homes and apartments. We make your living space spotless and welcoming.",
-    features: ["Weekly/Bi-weekly cleaning", "Deep cleaning", "Move-in/out cleaning"],
-    color: "crimson",
-  },
-  {
-    icon: Building2,
-    title: "Commercial Cleaning",
-    description: "Specialized sanitation for offices and retail spaces. Professional service that keeps your business shining.",
-    features: ["Office cleaning", "Retail spaces", "Healthcare facilities"],
-    color: "fresh",
-  },
-  {
-    icon: Sparkles,
-    title: "Specialist Services",
-    description: "End-of-tenancy, window cleaning, and carpet care. Expert solutions for specific cleaning needs.",
-    features: ["End-of-tenancy", "Window cleaning", "Carpet & upholstery"],
-    color: "crimson",
-  }, {
-    icon: Sparkles,
-    title: "After Builders Cleaning",
+    title: "Home cleaning",
     description:
-      "A detailed clean after construction or renovation work. We remove dust, paint splashes, and debris to leave your space spotless and ready to use.",
-    features: [
-      "Post-construction dust removal",
-      "Paint & plaster residue cleaning",
-      "Final deep clean & detailing",
-    ],
-    color: "fresh",
+      "Regular or one-off cleans for houses and flats, by a consistent team that learns how you like things done.",
+    tags: ["Weekly / fortnightly", "One-off", "Deep clean"],
+    tone: "photo",
+    featured: true,
+    image: "/After/After3.png",
+    className: "md:col-span-2 lg:row-span-2 min-h-[440px] lg:min-h-[580px]",
   },
-
+  {
+    title: "Holiday lets",
+    description: "Fast, reliable turnovers between guests for Airbnb, Booking.com and Vrbo hosts.",
+    tags: ["Guest turnovers", "Check-in ready"],
+    tone: "accent",
+    icon: KeyRound,
+    className: "min-h-[280px]",
+  },
+  {
+    title: "End of tenancy",
+    description: "Top-to-bottom move-out cleans built around landlord and agent checklists.",
+    tags: ["Move in / out", "Ovens", "Carpets"],
+    tone: "ink",
+    icon: Sparkles,
+    className: "min-h-[280px]",
+  },
+  {
+    title: "Commercial",
+    description: "Offices, shops and clinics cleaned before or after hours.",
+    tags: ["Offices", "Retail", "Healthcare"],
+    tone: "paper",
+    icon: Building2,
+    className: "min-h-[280px]",
+  },
+  {
+    title: "After builders",
+    description: "Dust, paint and plaster residue cleared after renovation work.",
+    tags: ["Dust removal", "Final detailing"],
+    tone: "photo",
+    image: "/After/After2.png",
+    className: "min-h-[280px]",
+  },
 ];
+
+const trades = [
+  "Handyman",
+  "Electrician",
+  "Plumber",
+  "Painter & decorator",
+  "Carpenter",
+  "Appliance engineer",
+  "Window cleaning",
+];
+
+const toneStyles: Record<Tone, { card: string; body: string; tag: string; icon: string; arrow: string }> = {
+  photo: {
+    card: "bg-ink text-white",
+    body: "text-white/80",
+    tag: "bg-white/15 text-white backdrop-blur",
+    icon: "bg-white/15 text-white backdrop-blur",
+    arrow: "bg-white text-ink",
+  },
+  ink: {
+    card: "bg-ink text-paper",
+    body: "text-paper/65",
+    tag: "bg-white/10 text-paper/85",
+    icon: "bg-white/10 text-crimson-light",
+    arrow: "bg-paper text-ink",
+  },
+  accent: {
+    card: "bg-accent text-white",
+    body: "text-white/85",
+    tag: "bg-white/15 text-white",
+    icon: "bg-white/15 text-white",
+    arrow: "bg-white text-accent",
+  },
+  paper: {
+    card: "bg-white text-ink ring-1 ring-line",
+    body: "text-ink/60",
+    tag: "bg-paper-2 text-ink/70",
+    icon: "bg-accent/10 text-accent",
+    arrow: "bg-ink text-paper",
+  },
+};
+
+const ServiceCard = ({ s, index }: { s: Service; index: number }) => {
+  const t = toneStyles[s.tone];
+  const Icon = s.icon;
+
+  return (
+    <Reveal delay={index * 0.06} className={s.className}>
+      <a
+        href="#contact"
+        aria-label={`${s.title}: get a quote`}
+        className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-[24px] p-6 transition-transform duration-300 hover:-translate-y-1 md:p-7 ${t.card}`}
+      >
+        {s.image && (
+          <>
+            <img
+              src={s.image}
+              alt=""
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10" />
+          </>
+        )}
+
+        <div className="relative flex items-start justify-between gap-4">
+          {s.featured ? (
+            <span className="rounded-full bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-ink">
+              Most booked
+            </span>
+          ) : Icon ? (
+            <span className={`flex h-12 w-12 items-center justify-center rounded-2xl ${t.icon}`}>
+              <Icon className="h-6 w-6" />
+            </span>
+          ) : (
+            <span />
+          )}
+          <span
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-transform duration-300 group-hover:rotate-45 ${t.arrow}`}
+          >
+            <ArrowUpRight className="h-5 w-5" />
+          </span>
+        </div>
+
+        <div className="relative mt-10">
+          <h3
+            className={`font-display leading-none ${
+              s.featured ? "text-5xl md:text-6xl lg:text-7xl" : "text-[2.25rem]"
+            }`}
+          >
+            {s.title}
+          </h3>
+          <p className={`mt-3 max-w-md text-[15px] leading-relaxed ${t.body}`}>{s.description}</p>
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {s.tags.map((tag) => (
+              <li key={tag} className={`rounded-full px-3 py-1 text-xs font-semibold ${t.tag}`}>
+                {tag}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </a>
+    </Reveal>
+  );
+};
 
 const ServicesGrid = () => {
   return (
-    <section id="services" className="py-24 bg-secondary ">
-      <div className="container mx-auto px-4 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <motion.span
-            initial={{ y: 20, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            transition={{ duration: .5, delay: 0 }}
-            viewport={{ once: true }}
-            className="text-accent font-semibold text-sm uppercase tracking-wider">Our Services</motion.span>
-          <motion.h2
-            initial={{ y: 20, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            transition={{ duration: .5, delay: .2 }}
-            viewport={{ once: true }}
-            className="font-display text-3xl md:text-4xl font-bold text-foreground mt-3 mb-4">
-            Comprehensive Cleaning Solutions
-          </motion.h2>
-          <motion.p
-            initial={{ y: 20, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            transition={{ duration: .5, delay: .4 }}
-            viewport={{ once: true }}
-            className="text-muted-foreground text-lg">
-            From homes to offices, we deliver exceptional cleaning services tailored to your needs.
-          </motion.p>
+    <section id="services" className="scroll-mt-20 py-16 md:py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-5 lg:px-8">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <Reveal className="max-w-2xl">
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-accent">Services</p>
+            <h2 className="text-balance font-display text-5xl leading-[0.95] text-ink md:text-7xl">
+              A clean for <em>every</em> kind of space.
+            </h2>
+          </Reveal>
+          <Reveal delay={0.1} className="max-w-sm">
+            <p className="text-lg leading-relaxed text-ink/65">
+              One trusted team for homes, workplaces and rentals. Every job is quoted up front.
+            </p>
+          </Reveal>
         </div>
 
-        {/* Services Cards */}
-        <motion.div
-          initial={{ y: 20, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          transition={{ duration: .5, delay: .4 }}
-          viewport={{ once: true }}
-          className="grid md:grid-cols-4 gap-8">
-          {services.map((service, index) => (
-            <Card
-              key={service.title}
-              className="group bg-card border-border hover:shadow-elevated transition-all duration-300 hover:-translate-y-2 overflow-hidden"
-              style={{ animationDelay: `${index * 100}ms` }}
-            >
-              <CardHeader className="pb-4">
-                <div className={`w-14 h-14 rounded-xl flex items-center justify-center mb-4 transition-colors ${service.color === 'crimson'
-                  ? 'bg-crimson/10 group-hover:bg-crimson/20'
-                  : 'bg-fresh/10 group-hover:bg-fresh/20'
-                  }`}>
-                  <service.icon className={`w-7 h-7 ${service.color === 'crimson' ? 'text-crimson' : 'text-fresh'}`} />
-                </div>
-                <CardTitle className="font-display text-xl text-card-foreground">
-                  {service.title}
-                </CardTitle>
-                <CardDescription className="text-muted-foreground leading-relaxed">
-                  {service.description}
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-2 mb-6">
-                  {service.features.map((feature) => (
-                    <li key={feature} className="flex items-center gap-2 text-sm text-foreground/80">
-                      <div className={`w-1.5 h-1.5 rounded-full ${service.color === 'crimson' ? 'bg-crimson' : 'bg-fresh'}`} />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-                <Button
-                  asChild
-                  variant="ghost"
-                  className="text-accent hover:text-crimson-dark hover:bg-accent/10 p-0 group/btn"
-                >
-                  <a href="#contact">
-                    Learn more
-                    <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
-                  </a>
-                </Button>
-              </CardContent>
-            </Card>
+        <div className="mt-10 grid gap-4 md:mt-14 md:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+          {services.map((s, i) => (
+            <ServiceCard key={s.title} s={s} index={i} />
           ))}
-        </motion.div>
+        </div>
+
+        <Reveal className="mt-4 lg:mt-5">
+          <div className="flex flex-col gap-5 rounded-[24px] bg-paper-2 p-6 md:flex-row md:items-center md:justify-between md:p-7">
+            <div className="flex items-start gap-4">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-ink">
+                <Wrench className="h-5 w-5" />
+              </span>
+              <div>
+                <p className="font-display text-2xl leading-tight text-ink">Need a tradesperson too?</p>
+                <p className="mt-1 text-sm leading-relaxed text-ink/60">
+                  We also arrange: {trades.join(" · ")}
+                </p>
+              </div>
+            </div>
+            <a
+              href="#contact"
+              className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-paper transition-colors hover:bg-accent"
+            >
+              Ask us
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
